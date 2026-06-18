@@ -16,16 +16,30 @@ const initialValues: FormValues = {
   phone: '',
 }
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const phonePattern = /^\+?[0-9()\-\s]{10,20}$/
+
+function isValidPhoneNumber(phone: string) {
+  const trimmedPhone = phone.trim()
+  const digits = trimmedPhone.replace(/\D/g, '')
+
+  return phonePattern.test(trimmedPhone) && digits.length >= 10 && digits.length <= 15
+}
+
 export function RegistrationForm() {
   const [values, setValues] = useState<FormValues>(initialValues)
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ?? ''
 
   const updateField = (field: keyof FormValues, value: string) => {
     setValues((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
     setIsSubmitted(false)
+    setSubmitError('')
   }
 
   const validate = () => {
@@ -35,14 +49,12 @@ export function RegistrationForm() {
       nextErrors.name = 'Please enter your full name.'
     }
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailPattern.test(values.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.'
     }
 
-    const digits = values.phone.replace(/\D/g, '')
-    if (digits.length < 10) {
-      nextErrors.phone = 'Please enter a valid phone number.'
+    if (!isValidPhoneNumber(values.phone)) {
+      nextErrors.phone = 'Please enter a valid phone number with 10 to 15 digits.'
     }
 
     setErrors(nextErrors)
@@ -57,14 +69,39 @@ export function RegistrationForm() {
     }
 
     setIsSubmitting(true)
+    setSubmitError('')
 
-    await new Promise((resolve) => {
-      window.setTimeout(resolve, 1400)
-    })
+    try {
+      const response = await fetch(`${apiBaseUrl}/api/enquiry`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(values),
+      })
 
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-    setValues(initialValues)
+      const payload = (await response.json()) as {
+        success?: boolean
+        message?: string
+        errors?: FormErrors
+      }
+
+      if (!response.ok) {
+        if (payload.errors) {
+          setErrors(payload.errors)
+        }
+
+        setSubmitError(payload.message ?? 'Unable to submit the form right now.')
+        return
+      }
+
+      setIsSubmitted(true)
+      setValues(initialValues)
+    } catch {
+      setSubmitError('Unable to reach the registration service right now.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const inputClassName =
@@ -149,6 +186,8 @@ export function RegistrationForm() {
             type="tel"
             value={values.phone}
             onChange={(event) => updateField('phone', event.target.value)}
+            inputMode="tel"
+            autoComplete="tel"
             className={`${inputClassName} ${
               errors.phone
                 ? 'border-red-300 focus:border-red-300 focus:ring-red-100'
@@ -173,6 +212,12 @@ export function RegistrationForm() {
           By registering, you agree to receive workshop reminders and pre-class
           preparation notes.
         </p>
+
+        {submitError ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+            {submitError}
+          </div>
+        ) : null}
 
         {isSubmitted ? (
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
