@@ -17,7 +17,6 @@ import {
   faqItems,
   heroStats,
   learningOutcomes,
-  submissionNote,
   workshop,
   workshopHighlights,
 } from './data/workshop'
@@ -224,13 +223,7 @@ function App() {
               <FaqAccordion items={faqItems} />
             </section>
 
-            <section className="rounded-[2rem] border border-brand-teal/20 bg-[linear-gradient(135deg,_rgba(23,183,173,0.08),_rgba(244,114,182,0.06))] p-7 shadow-[0_24px_64px_rgba(15,23,42,0.06)] sm:p-8">
-              <SectionHeading
-                eyebrow="Submission Note"
-                title="Approach and next improvements"
-                description={submissionNote}
-              />
-            </section>
+            <ClosingHeroSection />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
@@ -382,19 +375,11 @@ function HeroVisual() {
                 Kids learn the logic behind bots through guided AI stories,
                 virtual demos, and tangible maker prompts they can try at home.
               </p>
-              <div className="grid grid-cols-2 gap-3">
-                <MiniMetric value="4" label="weekly themes" />
-                <MiniMetric value="12+" label="guided activities" />
-              </div>
             </div>
 
             <div className="relative min-h-[22rem] rounded-[2rem] bg-[linear-gradient(180deg,_#0f172a_0%,_#111827_100%)] p-6">
-              <div className="absolute inset-x-6 top-6 flex items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
-                <span>robotics board</span>
-                <span>kid-safe build flow</span>
-              </div>
-
-              <div className="absolute left-1/2 top-1/2 flex h-44 w-44 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.3),_rgba(255,255,255,0.06)_48%,_rgba(255,255,255,0.04)_100%)] shadow-[0_30px_60px_rgba(23,183,173,0.16)]">
+              <div className="flex min-h-[19rem] flex-col items-center justify-between gap-6">
+                <div className="flex h-44 w-44 items-center justify-center rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.3),_rgba(255,255,255,0.06)_48%,_rgba(255,255,255,0.04)_100%)] shadow-[0_30px_60px_rgba(23,183,173,0.16)]">
                 <div className="relative h-28 w-28 rounded-[1.75rem] bg-brand-teal shadow-[0_24px_50px_rgba(23,183,173,0.28)]">
                   <div className="absolute left-1/2 top-0 h-8 w-1.5 -translate-x-1/2 -translate-y-4 rounded-full bg-brand-sun" />
                   <div className="absolute left-1/2 top-3 h-4 w-4 -translate-x-1/2 rounded-full bg-brand-sun shadow-[0_0_18px_rgba(255,200,87,0.85)]" />
@@ -410,26 +395,142 @@ function HeroVisual() {
                   <div className="absolute left-5 top-full h-10 w-3 rounded-b-full bg-brand-violet" />
                   <div className="absolute right-5 top-full h-10 w-3 rounded-b-full bg-brand-sun" />
                 </div>
-              </div>
+                </div>
 
-              <div className="absolute left-5 top-20 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-left backdrop-blur">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
-                  AI skill
-                </p>
-                <p className="mt-2 text-lg font-black text-white">Pattern spotting</p>
-              </div>
+                <div className="grid w-full gap-3">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-left backdrop-blur">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
+                      AI skill
+                    </p>
+                    <p className="mt-2 text-lg font-black text-white">Pattern spotting</p>
+                  </div>
 
-              <div className="absolute bottom-5 right-5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-left backdrop-blur">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-sun">
-                  Robotics skill
-                </p>
-                <p className="mt-2 text-lg font-black text-white">Sensor logic</p>
+                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-left backdrop-blur">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-sun">
+                      Robotics skill
+                    </p>
+                    <p className="mt-2 text-lg font-black text-white">Sensor logic</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <MiniMetric value="4" label="weekly themes" />
+                    <MiniMetric value="12+" label="guided tasks" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  )
+}
+
+function ClosingHeroSection() {
+  return (
+    <section className="relative overflow-hidden rounded-[2.5rem] bg-[linear-gradient(135deg,_#0f172a_0%,_#102c54_40%,_#0f766e_100%)] p-7 text-white shadow-[0_28px_80px_rgba(15,23,42,0.18)] sm:p-8 lg:p-10">
+      <div className="absolute -left-16 top-10 h-40 w-40 rounded-full bg-brand-pink/25 blur-3xl" />
+      <div className="absolute bottom-0 right-0 h-52 w-52 rounded-full bg-brand-sun/20 blur-3xl" />
+
+      <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_18rem] lg:items-center">
+        <div className="space-y-6">
+          <div className="flex flex-wrap gap-3">
+            <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-white/80">
+              Build season
+            </span>
+            <span className="inline-flex rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-emerald-100">
+              Parent-ready format
+            </span>
+          </div>
+
+          <div className="space-y-4">
+            <p className="text-sm font-bold uppercase tracking-[0.32em] text-brand-sun">
+              New hero section
+            </p>
+            <h2 className="max-w-3xl text-4xl font-black tracking-[-0.05em] sm:text-5xl">
+              Turn screen time into robot-building time.
+            </h2>
+            <p className="max-w-2xl text-lg leading-8 text-slate-200">
+              A lively online workshop where kids explore AI ideas, build maker
+              confidence, and finish each weekend with something exciting to
+              show at home.
+            </p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-[1.5rem] border border-white/12 bg-white/10 p-4 backdrop-blur">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">
+                Live starts
+              </p>
+              <p className="mt-2 text-xl font-black">{workshop.startDate}</p>
+            </div>
+            <div className="rounded-[1.5rem] border border-white/12 bg-white/10 p-4 backdrop-blur">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">
+                Format
+              </p>
+              <p className="mt-2 text-xl font-black">{workshop.mode}</p>
+            </div>
+            <div className="rounded-[1.5rem] border border-white/12 bg-white/10 p-4 backdrop-blur">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">
+                Best for
+              </p>
+              <p className="mt-2 text-xl font-black">{workshop.ageGroup}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a
+              href="#register"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-sun px-7 py-4 text-base font-bold text-slate-900 transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_rgba(255,200,87,0.28)]"
+            >
+              Reserve a seat
+              <ArrowRightIcon className="h-5 w-5" />
+            </a>
+            <p className="text-sm font-semibold text-slate-200/90">
+              Small mentor-led batches with guided activities each week.
+            </p>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-sm">
+          <div className="absolute inset-0 rounded-[2rem] bg-white/10 blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-white/10 p-5 backdrop-blur">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-sun text-slate-900">
+                <RobotIcon className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/65">
+                  Workshop flow
+                </p>
+                <p className="text-lg font-black text-white">From curiosity to creation</p>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-3">
+              <div className="rounded-2xl border border-white/10 bg-slate-950/20 px-4 py-3">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-sky">
+                  Week 1
+                </p>
+                <p className="mt-1 text-base font-bold text-white">Meet sensors and signals</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-slate-950/20 px-4 py-3">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
+                  Week 2-3
+                </p>
+                <p className="mt-1 text-base font-bold text-white">Train logic with playful AI tasks</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-slate-950/20 px-4 py-3">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-sun">
+                  Week 4
+                </p>
+                <p className="mt-1 text-base font-bold text-white">Showcase a mini smart-machine idea</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 

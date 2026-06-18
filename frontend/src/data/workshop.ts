@@ -86,6 +86,3 @@ export const faqItems: FaqItem[] = [
       'Yes. Families receive class summaries, activity prompts, and access to session support so children can revisit concepts between live classes.',
   },
 ]
-
-export const submissionNote =
-  'I approached this page as a compact product-style React build rather than a static mockup. The layout uses reusable TypeScript components, a Kidrove-inspired visual system, and Tailwind utilities for responsive spacing, cards, and calls to action. I focused on clarity for parents by keeping the workshop details, learning outcomes, FAQs, and registration flow easy to scan across desktop and mobile layouts. I also added client-side validation with clear inline errors plus a loading state to make the form feel realistic and usable. If I had more time, I would add animated section reveals, stronger accessibility testing, and a richer registration flow with backend submission, success analytics, and saved workshop data.'
